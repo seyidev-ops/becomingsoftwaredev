@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — Software Development (Full) · Mentorine School</title>
+<meta name="description" content="Software Development (Full) by Mentorine School — a complete 24-week, hands-on curriculum from zero to professional developer.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Register — Software Development (Full) · Mentorine School">
+<meta property="og:description" content="From zero to professional in 24 weeks — 15 parts, terminal to cloud, with real projects and a full capstone.">
+<meta property="og:image" content="https://mentorineschool.com/softwaredevelopment/assets/og-thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* ============================================================
+   The Complete JavaScript & HTML Developer Training Guide
+   Warm editorial minimalist — gold house style (#C8A04B)
+   ============================================================ */
+:root{
+  --paper:#F7F5F0; --paper-2:#F0EDE5; --card:#FFFFFF;
+  --ink:#0A0A0A; --ink-soft:#5A5A5A; --ink-faint:#8A8378;
+  --accent:#C8A04B; --accent-h:#A88334;
+  --line:rgba(10,10,10,.12); --line-soft:rgba(10,10,10,.07);
+  --code-bg:#1B1814; --code-ink:#F2EEE6; --code-soft:#ADA79B;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:'Segoe UI',Calibri,'Helvetica Neue',Arial,sans-serif;
+  --mono:Consolas,'SF Mono',Menlo,monospace;
+}
+html[data-theme="night"]{
+  --paper:#14120F; --paper-2:#1B1814; --card:#1B1814;
+  --ink:#F2EEE6; --ink-soft:#ADA79B; --ink-faint:#6E685D;
+  --accent:#D9B25F; --accent-h:#E6C77E;
+  --line:rgba(242,238,230,.14); --line-soft:rgba(242,238,230,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-weight:400;font-size:1.0rem;line-height:1.7;
+  background-image:radial-gradient(var(--line-soft) 1px,transparent 1px);
+  background-size:22px 22px;background-attachment:fixed;
+}
+a{color:inherit}
+::selection{background:var(--accent);color:#fff}
+
+/* ---------- Header ---------- */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav{max-width:1000px;margin:0 auto;padding:.85rem 1.4rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.02rem;
+  text-decoration:none;letter-spacing:-.2px;white-space:nowrap}
+.brand .amp{color:var(--accent);font-style:italic}
+.nav-right{display:flex;align-items:center;gap:1.1rem}
+.nav-link{font-size:.86rem;font-weight:600;letter-spacing:.4px;
+  text-decoration:none;color:var(--ink-soft)}
+.nav-link:hover{color:var(--accent-h)}
+.theme-btn{border:1px solid var(--line);background:transparent;color:var(--ink-soft);
+  border-radius:100px;width:34px;height:34px;cursor:pointer;font-size:.95rem;line-height:1}
+.theme-btn:hover{color:var(--accent-h);border-color:var(--accent)}
+
+/* ---------- Shared column ---------- */
+.col{max-width:760px;margin:0 auto;padding:0 1.4rem}
+.wide{max-width:1000px;margin:0 auto;padding:0 1.4rem}
+
+/* ---------- Kicker ---------- */
+.kicker{font-family:var(--sans);font-weight:600;font-size:.74rem;
+  letter-spacing:2.6px;text-transform:uppercase;color:var(--accent);
+  display:flex;align-items:center;gap:.7rem;margin:2.4rem 0 .8rem}
+.kicker::before{content:"";display:inline-block;width:26px;height:1px;background:var(--accent)}
+
+/* ---------- Part hero ---------- */
+.part-hero{padding:clamp(2.6rem,7vw,4.6rem) 0 1.4rem;border-bottom:1px solid var(--line-soft);margin-bottom:2.2rem}
+.part-hero .kicker{margin-top:0}
+.part-hero h1{font-family:var(--serif);font-weight:700;
+  font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.08;letter-spacing:-.8px;margin:0 0 1rem}
+.anchor-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.6rem}
+.anchor-row a{font-size:.78rem;font-weight:600;text-decoration:none;color:var(--ink-soft);
+  border:1px solid var(--line);border-radius:100px;padding:.32rem .85rem;background:var(--card);
+  transition:border-color .25s,color .25s}
+.anchor-row a:hover{border-color:var(--accent);color:var(--accent-h)}
+
+/* ---------- Article content ---------- */
+article p{margin:0 0 1.05rem;color:var(--ink-soft);max-width:64ch}
+article p strong{color:var(--ink)}
+article h2{font-family:var(--serif);font-weight:700;font-size:1.5rem;letter-spacing:-.3px;
+  color:var(--ink);margin:2.8rem 0 1rem;padding-bottom:.45rem;
+  border-bottom:2px solid var(--accent);scroll-margin-top:84px;max-width:64ch}
+article h3{font-family:var(--serif);font-weight:700;font-size:1.18rem;
+  color:var(--ink);margin:2rem 0 .7rem}
+article h4{font-weight:700;font-size:1rem;color:var(--ink);margin:1.5rem 0 .5rem}
+article ul,article ol{margin:0 0 1.2rem;padding-left:1.4rem;color:var(--ink-soft);max-width:62ch}
+article li{margin-bottom:.45rem}
+article li::marker{color:var(--accent);font-weight:600}
+article em{color:var(--ink-faint)}
+.soft{color:var(--ink-faint)}
+.accent{color:var(--accent)}
+
+/* Inline code */
+article p code,article li code,td code{
+  font-family:var(--mono);font-size:.86em;color:var(--ink);
+  background:var(--paper-2);border:1px solid var(--line-soft);
+  border-radius:4px;padding:.08em .38em;white-space:nowrap}
+html[data-theme="night"] article p code,
+html[data-theme="night"] article li code{color:var(--ink)}
+
+/* Code blocks — dark surface, the standing exception */
+article pre{
+  background:var(--code-bg);color:var(--code-ink);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:1.05rem 1.2rem;margin:0 0 1.4rem;overflow-x:auto;
+  font-family:var(--mono);font-size:.83rem;line-height:1.55}
+article pre code{background:none;border:none;padding:0;color:inherit;white-space:pre}
+.file-label{display:inline-flex;align-items:center;gap:.55rem;margin:.4rem 0 .45rem}
+.file-label .fl-tag{font-size:.66rem;font-weight:700;letter-spacing:2px;color:var(--accent)}
+.file-label code{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--ink-soft);
+  background:none;border:none;padding:0}
+.file-label + pre{margin-top:0}
+
+/* Callout */
+.callout{background:var(--card);border:1px solid var(--line-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:1rem 1.2rem;margin:1.4rem 0 1.6rem}
+.callout .co-label{font-size:.7rem;font-weight:700;letter-spacing:2.2px;color:var(--accent);margin-bottom:.35rem}
+.callout p{margin:0;font-size:.95rem}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:.4rem 0 1.6rem;border:1px solid var(--line-soft);
+  border-radius:8px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}
+th{background:var(--ink);color:var(--paper);text-align:left;font-weight:600;
+  font-size:.78rem;letter-spacing:.6px;padding:.65rem .85rem}
+html[data-theme="night"] th{background:var(--paper-2);color:var(--ink)}
+td{padding:.6rem .85rem;border-top:1px solid var(--line-soft);color:var(--ink-soft);vertical-align:top}
+
+/* ---------- Pagination ---------- */
+.pager{display:flex;justify-content:space-between;gap:1rem;
+  border-top:1px solid var(--line-soft);margin-top:3.4rem;padding:1.6rem 0 0}
+.pager a{flex:1;text-decoration:none;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);padding:.95rem 1.15rem;transition:border-color .25s}
+.pager a:hover{border-color:var(--accent)}
+.pager .dir{font-size:.68rem;font-weight:700;letter-spacing:2px;color:var(--accent);display:block;margin-bottom:.25rem}
+.pager .pt{font-family:var(--serif);font-weight:700;font-size:.98rem;color:var(--ink)}
+.pager a.next{text-align:right}
+.pager .ghost{visibility:hidden}
+
+/* ---------- Landing ---------- */
+.hero{padding:clamp(4rem,11vw,7.5rem) 0 clamp(2.5rem,6vw,4rem);text-align:left}
+.hero .kicker{margin-top:0}
+.hero h1{font-family:var(--serif);font-weight:700;
+  font-size:clamp(2.5rem,7vw,4.4rem);line-height:1.04;letter-spacing:-1.5px;margin:0 0 1.3rem;max-width:16ch}
+.hero h1 .em{font-style:italic;color:var(--accent)}
+.hero .sub{font-size:1.07rem;color:var(--ink-soft);max-width:54ch;margin-bottom:2.2rem}
+.cta-row{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;
+  background:var(--ink);color:var(--paper);font-weight:600;font-size:.95rem;
+  padding:1rem 2.2rem;border-radius:2px;transition:background .25s}
+.btn-primary .arr{transition:transform .25s}
+.btn-primary:hover{background:var(--accent-h)}
+.btn-primary:hover .arr{transform:translateX(4px)}
+html[data-theme="night"] .btn-primary{background:var(--ink);color:var(--paper)}
+.link-quiet{font-size:.92rem;color:var(--ink-faint);text-decoration:underline;text-underline-offset:4px}
+.link-quiet:hover{color:var(--accent-h)}
+
+.stat-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);margin:1.6rem 0 0}
+.stat{padding:1.4rem 1rem;text-align:center;border-left:1px solid var(--line-soft)}
+.stat:first-child{border-left:none}
+.stat .n{font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,3.5vw,2.2rem);
+  font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.1}
+.stat .l{font-size:.7rem;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--ink-faint);margin-top:.3rem}
+
+.section{padding:clamp(3rem,8vw,5.5rem) 0 0}
+.section-head{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,4vw,2.2rem);
+  letter-spacing:-.6px;margin:0 0 .7rem}
+.section-sub{color:var(--ink-soft);max-width:58ch;margin-bottom:2.2rem}
+
+.parts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
+.part-card{display:block;text-decoration:none;background:var(--card);
+  border:1px solid var(--line-soft);border-radius:8px;padding:1.5rem 1.5rem 1.3rem;
+  transition:border-color .25s}
+.part-card:hover{border-color:var(--accent)}
+.part-card .pc-kicker{font-size:.68rem;font-weight:700;letter-spacing:2px;color:var(--accent);margin-bottom:.55rem}
+.part-card h3{font-family:var(--serif);font-weight:700;font-size:1.16rem;letter-spacing:-.2px;color:var(--ink);margin:0 0 .5rem}
+.part-card p{font-size:.88rem;color:var(--ink-soft);margin:0 0 .9rem;line-height:1.55}
+.part-card .pc-mile{font-size:.78rem;color:var(--ink-faint);border-top:1px solid var(--line-soft);padding-top:.7rem}
+.part-card .pc-mile strong{color:var(--ink-soft);font-weight:600}
+
+.proj-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.7rem}
+.proj{background:var(--card);border:1px solid var(--line-soft);border-radius:8px;
+  padding:.85rem 1.05rem;font-size:.86rem;color:var(--ink-soft);display:flex;gap:.6rem;align-items:baseline}
+.proj .dot{color:var(--accent);font-weight:700}
+
+.cta-band{margin:clamp(3.5rem,9vw,6rem) 0 0;border-top:1px solid var(--line);
+  padding:clamp(2.6rem,7vw,4.5rem) 0}
+.cta-band h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,4.5vw,2.5rem);
+  letter-spacing:-.6px;margin:0 0 .8rem;max-width:22ch}
+.cta-band p{color:var(--ink-soft);max-width:52ch;margin-bottom:2rem}
+
+/* ---------- Footer ---------- */
+footer.site{border-top:1px solid var(--line-soft);margin-top:4rem;padding:2.2rem 0 2.8rem}
+footer.site .col{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.82rem;color:var(--ink-faint)}
+.bm{font-weight:700;color:var(--ink)}
+.bm .bm-i{font-style:italic;color:var(--accent);margin-left:-0.08em}
+
+@media (max-width:640px){
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:none}
+  .pager{flex-direction:column}
+  .pager a.next{text-align:left}
+  .pager .ghost{display:none}
+}
+
+/* ---------- Auth (register/login) ---------- */
+.auth-wrap{max-width:430px;margin:clamp(3rem,9vw,6rem) auto 4rem;padding:0 1.4rem}
+.auth-card{background:var(--card);border:1px solid var(--line-soft);border-radius:10px;padding:2rem 1.8rem}
+.auth-tabs{display:flex;gap:.4rem;margin-bottom:1.5rem;border-bottom:1px solid var(--line-soft)}
+.auth-tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;
+  font:600 .92rem var(--sans);color:var(--ink-faint);padding:.7rem 0;cursor:pointer}
+.auth-tabs button.active{color:var(--ink);border-bottom-color:var(--accent)}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.74rem;font-weight:700;letter-spacing:1.4px;
+  text-transform:uppercase;color:var(--ink-faint);margin-bottom:.35rem}
+.field input{width:100%;padding:.8rem .9rem;border:1px solid var(--line);border-radius:6px;
+  background:var(--paper);color:var(--ink);font:1rem var(--sans)}
+.field input:focus{outline:none;border-color:var(--accent)}
+.auth-btn{width:100%;border:0;border-radius:2px;background:var(--ink);color:var(--paper);
+  font:600 .98rem var(--sans);padding:.95rem;cursor:pointer;margin-top:.4rem}
+.auth-btn:hover{background:var(--accent-h)}
+.auth-msg{font-size:.85rem;margin-top:.8rem;min-height:1.2em}
+.auth-msg.err{color:#A04B4B}.auth-msg.ok{color:var(--accent-h)}
+.auth-note{font-size:.78rem;color:var(--ink-faint);text-align:center;margin-top:1.2rem}
+.welcome-chip{font-size:.8rem;color:var(--ink-soft);border:1px solid var(--line);
+  border-radius:100px;padding:.3rem .85rem;background:var(--card);white-space:nowrap}
+.welcome-chip b{color:var(--accent-h)}
+
+</style>
+<script>(function(){try{var t=localStorage.getItem('ms-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+</head>
+<body>
+
+<header class="site" data-live="off">
+  <nav class="nav">
+    <a class="brand" href="index.html">Mentorine <span class="amp">School</span> — Software Development (Full)</a>
+    <div class="nav-right">
+      <a class="nav-link" href="index.html">Curriculum</a>
+      
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="auth-wrap">
+    <div class="kicker" style="margin-top:0">STUDENT ACCESS</div>
+    <h1 style="font-family:var(--serif);font-size:1.9rem;letter-spacing:-.5px;margin:0 0 .5rem">Register free to open the full curriculum.</h1>
+    <p style="color:var(--ink-soft);font-size:.95rem;margin-bottom:1.6rem">One quick step — then all 15 parts, every practical, and the Word edition are yours.</p>
+    <div class="auth-card" data-live="off">
+      <div class="auth-tabs">
+        <button id="tabReg" class="active" type="button">Register</button>
+        <button id="tabLog" type="button">I already registered</button>
+      </div>
+      <div id="paneReg">
+        <div class="field"><label for="rName">Full name</label><input id="rName" autocomplete="name" placeholder="Ada Obi"></div>
+        <div class="field"><label for="rEmail">Email</label><input id="rEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field"><label for="rPass">Create a password</label><input id="rPass" type="password" autocomplete="new-password" placeholder="6+ characters"></div>
+        <button class="auth-btn" id="btnReg" type="button">Create my access</button>
+      </div>
+      <div id="paneLog" hidden>
+        <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="email"></div>
+        <div class="field"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password"></div>
+        <button class="auth-btn" id="btnLog" type="button">Open the curriculum</button>
+      </div>
+      <div class="auth-msg" id="authMsg"></div>
+    </div>
+    <p class="auth-note">Your details stay in this browser. Part of <a href="https://mentorineschool.com" class="link-quiet">mentorineschool.com</a>.</p>
+  </div>
+</main>
+<script>
+(function(){
+  function next(){ 
+    var m=(location.search.match(/next=([\w.-]+\.html)/)||[])[1];
+    return m||'part0.html';
+  }
+  var msg=document.getElementById('authMsg');
+  function say(t,ok){msg.textContent=t;msg.className='auth-msg '+(ok?'ok':'err');}
+  function go(){say('Access granted — opening your curriculum…',true);setTimeout(function(){location.href=next();},600);}
+  function store(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
+  function read(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+
+  document.getElementById('tabReg').onclick=function(){this.classList.add('active');tabLog.classList.remove('active');paneReg.hidden=false;paneLog.hidden=true;msg.textContent='';};
+  document.getElementById('tabLog').onclick=function(){this.classList.add('active');tabReg.classList.remove('active');paneLog.hidden=false;paneReg.hidden=true;msg.textContent='';};
+
+  document.getElementById('btnReg').onclick=function(){
+    var name=rName.value.trim(),email=rEmail.value.trim().toLowerCase(),pass=rPass.value;
+    if(name.length<2)return say('Please enter your full name.');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return say('Please enter a valid email.');
+    if(pass.length<6)return say('Password must be at least 6 characters.');
+    var users={};try{users=JSON.parse(read('ms-users')||'{}');}catch(e){}
+    users[email]={name:name,pass:pass};
+    store('ms-users',JSON.stringify(users));
+    if(!store('ms-student',JSON.stringify({name:name,email:email,at:Date.now()})))
+      return say('Your browser is blocking storage — enable it and retry.');
+    go();
+  };
+  document.getElementById('btnLog').onclick=function(){
+    var email=lEmail.value.trim().toLowerCase(),pass=lPass.value;
+    var users={};try{users=JSON.parse(read('ms-users')||'{}');}catch(e){}
+    var u=users[email];
+    if(!u||u.pass!==pass)return say('No match — check your details or register first.');
+    store('ms-student',JSON.stringify({name:u.name,email:email,at:Date.now()}));
+    go();
+  };
+})();
+</script>
+
+<footer class="site">
+  <div class="col">
+    <div><span class="bm">Mentorine<span class="bm-i">School</span></span> · mentorineschool.com</div>
+    <div>From zero to professional in 24 weeks · &copy; 2026</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var b=document.getElementById('themeBtn');
+    if(b)b.addEventListener('click',function(){
+      var r=document.documentElement;
+      var n=r.getAttribute('data-theme')==='night'?'':'night';
+      if(n)r.setAttribute('data-theme',n);else r.removeAttribute('data-theme');
+      try{localStorage.setItem('ms-theme',n);}catch(e){}
+    });
+    try{
+      var u=JSON.parse(localStorage.getItem('ms-student')||'null');
+      var chip=document.getElementById('welcomeChip');
+      if(u&&chip){document.getElementById('welcomeName').textContent=u.name.split(' ')[0];chip.hidden=false;}
+    }catch(e){}
+  })();
+  window.LIVELINESS={accent:"#C8A04B",distance:14,duration:900,stagger:90,threshold:0.12,once:true,hover:true,ripple:true,smoothAnchors:true,auto:true};
+</script>
+<script>
+/* ============================================================================
+   LIVELINESS LAYER — v1.0
+   A drop-in motion layer that brings any existing site "alive" without
+   touching its existing design. Warm editorial minimalist motion language:
+   quiet entrances, a single orchestrated load, restrained micro-interactions.
+
+   USAGE (one line in <head> or before </body>):
+     <\script src="liveliness.js" defer><\/script>
+
+   That's it. The layer auto-injects its own CSS, auto-detects sensible
+   targets (headings, paragraphs, cards, images, buttons, links, list items,
+   sections), and animates them — while fully respecting any existing styles,
+   layout, and prefers-reduced-motion.
+
+   OPT-IN / OPT-OUT via data attributes (no class changes required):
+     data-live="reveal"     force-reveal an element
+     data-live="rise"       fade + translateY entrance
+     data-live="fade"       fade only (no movement)
+     data-live="left"       enter from left
+     data-live="right"      enter from right
+     data-live="scale"      gentle scale-in
+     data-live="stagger"    stagger this element's *children*
+     data-live="off"        exclude this element (and skip auto-detect)
+     data-live-delay="120"  per-element delay in ms
+
+   CONFIG (optional, set BEFORE the script loads):
+     window.LIVELINESS = {
+       auto: true,            // auto-detect targets (default true)
+       distance: 14,          // px of travel for rise/left/right (house = 14)
+       duration: 900,         // entrance duration in ms
+       stagger: 90,           // ms between staggered siblings
+       threshold: 0.12,       // viewport ratio to trigger reveal
+       once: true,            // animate each element only once
+       hover: true,           // enable hover micro-interactions
+       ripple: true,          // enable button press feedback
+       smoothAnchors: true,   // smooth in-page anchor scrolling
+       accent: null           // override accent color for ripple/focus glow
+     };
+   ============================================================================ */
+(function () {
+  "use strict";
+
+  var CFG = Object.assign({
+    auto: true,
+    distance: 14,
+    duration: 900,
+    stagger: 90,
+    threshold: 0.12,
+    once: true,
+    hover: true,
+    ripple: true,
+    smoothAnchors: true,
+    accent: null
+  }, window.LIVELINESS || {});
+
+  var REDUCED = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var EASE = "cubic-bezier(.22,.61,.36,1)"; // house "quiet entrance" easing
+
+  /* ---- inject stylesheet ------------------------------------------------ */
+  function injectCSS() {
+    if (document.getElementById("liveliness-css")) return;
+    var accentRule = CFG.accent
+      ? "--ll-accent:" + CFG.accent + ";"
+      : "--ll-accent:currentColor;";
+
+    var css = [
+      ":root{" + accentRule +
+        "--ll-dur:" + CFG.duration + "ms;" +
+        "--ll-dist:" + CFG.distance + "px;" +
+        "--ll-ease:" + EASE + ";}",
+
+      /* base hidden state — only applied to flagged elements */
+      ".ll-prep{opacity:0;will-change:opacity,transform;}",
+      ".ll-prep.ll-rise{transform:translateY(var(--ll-dist));}",
+      ".ll-prep.ll-left{transform:translateX(calc(var(--ll-dist) * -1.6));}",
+      ".ll-prep.ll-right{transform:translateX(calc(var(--ll-dist) * 1.6));}",
+      ".ll-prep.ll-scale{transform:scale(.97);}",
+      ".ll-prep.ll-fade{transform:none;}",
+
+      /* revealed state */
+      ".ll-in{opacity:1!important;transform:none!important;" +
+        "transition:opacity var(--ll-dur) var(--ll-ease)," +
+        "transform var(--ll-dur) var(--ll-ease);}",
+
+      /* hover micro-interactions (quiet, never loud) */
+      ".ll-hover-lift{transition:transform .3s var(--ll-ease)," +
+        "box-shadow .3s var(--ll-ease);}",
+      ".ll-hover-lift:hover{transform:translateY(-2px);}",
+      ".ll-hover-press{transition:transform .12s var(--ll-ease);}",
+      ".ll-hover-press:active{transform:scale(.97);}",
+      ".ll-hover-arrow{transition:transform .3s var(--ll-ease);" +
+        "display:inline-block;}",
+      "a:hover > .ll-hover-arrow,button:hover > .ll-hover-arrow{" +
+        "transform:translateX(4px);}",
+
+      /* ripple */
+      ".ll-ripple-host{position:relative;overflow:hidden;}",
+      ".ll-ripple{position:absolute;border-radius:50%;pointer-events:none;" +
+        "transform:scale(0);opacity:.18;background:var(--ll-accent);" +
+        "animation:ll-ripple .55s var(--ll-ease) forwards;}",
+      "@keyframes ll-ripple{to{transform:scale(2.4);opacity:0;}}",
+
+      /* honor reduced motion completely */
+      "@media (prefers-reduced-motion:reduce){" +
+        ".ll-prep,.ll-in{opacity:1!important;transform:none!important;" +
+        "transition:none!important;animation:none!important;}" +
+        ".ll-ripple{display:none!important;}}"
+    ].join("");
+
+    var style = document.createElement("style");
+    style.id = "liveliness-css";
+    style.textContent = css;
+    document.head.appendChild(style);
+  }
+
+  /* ---- decide what to animate ------------------------------------------- */
+  var AUTO_SELECTOR = [
+    "h1", "h2", "h3", "h4",
+    "p", "blockquote",
+    "img", "figure", "picture", "video",
+    "ul > li", "ol > li",
+    ".card", "[class*=card]", "[class*=Card]",
+    "section > *", "article > *",
+    "button", ".btn", "[class*=button]",
+    "a[class]"
+  ].join(",");
+
+  function classify(el) {
+    var v = el.getAttribute("data-live");
+    if (v === "off") return null;
+    if (v) return v;                       // explicit wins
+    if (!CFG.auto) return null;
+
+    var tag = el.tagName.toLowerCase();
+    if (tag === "img" || tag === "figure" || tag === "picture" || tag === "video")
+      return "scale";
+    if (tag === "h1" || tag === "h2" || tag === "h3" || tag === "h4")
+      return "rise";
+    return "rise";
+  }
+
+  function isExcluded(el) {
+    // skip if an ancestor opted out, or element is fixed/sticky chrome
+    if (el.closest("[data-live='off']")) return true;
+    var pos = getComputedStyle(el).position;
+    if (pos === "fixed" || pos === "sticky") return true;
+    return false;
+  }
+
+  /* ---- prepare elements (set hidden state) ------------------------------ */
+  function prep(el, kind, delayMs) {
+    if (el.__llDone) return;
+    el.classList.add("ll-prep");
+    if (kind === "fade") el.classList.add("ll-fade");
+    else if (kind === "left") el.classList.add("ll-left");
+    else if (kind === "right") el.classList.add("ll-right");
+    else if (kind === "scale") el.classList.add("ll-scale");
+    else el.classList.add("ll-rise");
+    if (delayMs) el.style.transitionDelay = delayMs + "ms";
+    el.__llKind = kind;
+    el.__llDelay = delayMs || 0;
+  }
+
+  function reveal(el) {
+    if (el.__llDone) return;
+    el.__llDone = true;
+    el.classList.remove("ll-prep");
+    el.classList.add("ll-in");
+    // clean up after the transition so layout/inline styles aren't polluted
+    var d = (CFG.duration + el.__llDelay + 80);
+    setTimeout(function () {
+      el.style.transitionDelay = "";
+      el.style.willChange = "";
+    }, d);
+  }
+
+  /* ---- observer --------------------------------------------------------- */
+  function buildObserver() {
+    if (!("IntersectionObserver" in window)) {
+      // no IO support: just reveal everything immediately
+      return { observe: function (el) { reveal(el); } };
+    }
+    return new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          reveal(e.target);
+          if (CFG.once) obs.unobserve(e.target);
+        } else if (!CFG.once && e.target.__llDone) {
+          // replay mode: reset
+          e.target.__llDone = false;
+          prep(e.target, e.target.__llKind, e.target.__llDelay);
+        }
+      });
+    }, { threshold: CFG.threshold, rootMargin: "0px 0px -8% 0px" });
+  }
+
+  /* ---- hover / micro-interaction wiring --------------------------------- */
+  function wireHover() {
+    if (!CFG.hover || REDUCED) return;
+    document.querySelectorAll(".card,[class*=card],[class*=Card]")
+      .forEach(function (el) {
+        if (!isExcluded(el)) el.classList.add("ll-hover-lift");
+      });
+    document.querySelectorAll("button,.btn,[class*=button],a[class]")
+      .forEach(function (el) {
+        if (!isExcluded(el)) el.classList.add("ll-hover-press");
+      });
+  }
+
+  function wireRipple() {
+    if (!CFG.ripple || REDUCED) return;
+    document.querySelectorAll("button,.btn,[class*=button]")
+      .forEach(function (el) {
+        if (isExcluded(el)) return;
+        el.classList.add("ll-ripple-host");
+        el.addEventListener("click", function (ev) {
+          var r = el.getBoundingClientRect();
+          var size = Math.max(r.width, r.height);
+          var span = document.createElement("span");
+          span.className = "ll-ripple";
+          span.style.width = span.style.height = size + "px";
+          span.style.left = (ev.clientX - r.left - size / 2) + "px";
+          span.style.top = (ev.clientY - r.top - size / 2) + "px";
+          el.appendChild(span);
+          setTimeout(function () { span.remove(); }, 600);
+        });
+      });
+  }
+
+  function wireAnchors() {
+    if (!CFG.smoothAnchors) return;
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute("href");
+      if (id.length < 2) return;
+      var t = document.querySelector(id);
+      if (!t) return;
+      ev.preventDefault();
+      t.scrollIntoView({
+        behavior: REDUCED ? "auto" : "smooth",
+        block: "start"
+      });
+    });
+  }
+
+  /* ---- staggering ------------------------------------------------------- */
+  function applyStagger(parent) {
+    var kids = Array.prototype.filter.call(parent.children, function (c) {
+      return c.getAttribute("data-live") !== "off";
+    });
+    kids.forEach(function (c, i) {
+      var k = classify(c) || "rise";
+      prep(c, k, i * CFG.stagger);
+      OBS.observe(c);
+      c.__llStaggered = true;
+    });
+  }
+
+  /* ---- init ------------------------------------------------------------- */
+  var OBS;
+  function init() {
+    injectCSS();
+    if (REDUCED) { wireAnchors(); return; } // motion off, keep smooth scroll
+
+    OBS = buildObserver();
+
+    // 1) explicit stagger containers first
+    document.querySelectorAll('[data-live="stagger"]').forEach(applyStagger);
+
+    // 2) everything else
+    var targets = document.querySelectorAll(
+      CFG.auto ? AUTO_SELECTOR + ",[data-live]" : "[data-live]"
+    );
+    targets.forEach(function (el) {
+      if (el.__llStaggered || el.__llDone) return;
+      if (isExcluded(el)) return;
+      var kind = classify(el);
+      if (!kind || kind === "stagger") return;
+      var d = parseInt(el.getAttribute("data-live-delay") || "0", 10);
+      prep(el, kind, d);
+      OBS.observe(el);
+    });
+
+    wireHover();
+    wireRipple();
+    wireAnchors();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  // expose a manual hook for dynamically injected content
+  window.Liveliness = {
+    refresh: init,
+    reveal: reveal,
+    config: CFG
+  };
+})();
+
+</script>
+</body>
+</html>
